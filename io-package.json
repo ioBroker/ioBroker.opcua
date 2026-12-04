@@ -133,6 +133,7 @@
     },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "declareUsedResources": true,
     "nogit": true,
     "messagebox": true,
     "readme": "https://github.com/ioBroker/ioBroker.opcua/blob/master/README.md",
