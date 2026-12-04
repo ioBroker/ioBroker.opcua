@@ -24,7 +24,7 @@ The following data types are supported:
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
-* (@GermanBluefox) The port of the OPC UA server is reported to js-controller 8, which warns when a port is used twice
+- (@GermanBluefox) The port of the OPC UA server is reported to js-controller 8, which warns when a port is used twice
 ### 3.0.0 (2026-08-13)
 * (@GermanBluefox) The adapter no longer terminates the host process in compact mode
 * (@GermanBluefox) Added the missing admin dependency and the role of `info.event`

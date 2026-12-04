@@ -256,12 +256,15 @@ export class OPCUAServer {
 
         // node-opcua passes the error of a failed start to the callback, although its type declares no parameter
         server.start((...args: unknown[]) => {
-            adapter.log.info(
-                `Starting OPCUA server on port ${adapter.config.port}. URL: ${server.endpoints[0].endpointDescriptions()[0].endpointUrl}, total tags number - ${count}`,
-            );
-            if (!args[0]) {
-                void registerUsedResource(adapter, 'tcpPort', { port: adapter.config.port });
+            if (args[0]) {
+                const err = args[0] as any;
+                adapter.log.error(`Cannot start OPCUA server on port ${adapter.config.port}: ${err.message ?? err}`);
+                return;
             }
+            adapter.log.info(
+                `Starting OPCUA server on port ${adapter.config.port}. URL: ${server.endpoints[0]?.endpointDescriptions()[0]?.endpointUrl}, total tags number - ${count}`,
+            );
+            void registerUsedResource(adapter, 'tcpPort', { port: adapter.config.port });
         });
     }
 
