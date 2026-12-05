@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "opcua",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "news": {
+      "3.1.0": {
+        "en": "Adapter requires node.js >= 22.19.0 now\nThe port of the OPC UA server is reported to js-controller 8, which warns when a port is used twice",
+        "de": "Adapter benötigt jetzt node.js >= 22.19.0\nDer OPC-UA-Server-Port wird an js-controller 8 gemeldet, der warnt, wenn er zweimal benutzt wird",
+        "ru": "Теперь для адаптера требуется node.js >= 22.19.0\nПорт сервера OPC UA передается в js-controller 8, который предупреждает, если порт используется дважды",
+        "pt": "O adaptador agora exige node.js >= 22.19.0\nA porta do servidor OPC UA é reportada ao js-controller 8, que avisa quando uma porta é usada duas vezes",
+        "nl": "Voor de adapter is nu node.js >= 22.19.0 nodig\nDe poort van de OPC UA-server wordt gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt",
+        "fr": "Adapter nécessite node.js >= 22.19.0\nLe port du serveur OPC UA est signalé à js-controller 8, qui avertit en cas de double utilisation",
+        "it": "Adapter richiede node.js >= 22.19.0 ora\nLa porta del server OPC UA è segnalata a js-controller 8, che avvisa se una porta è usata due volte",
+        "es": "El adaptador ahora necesita node.js >= 22.19.0\nEl puerto del servidor OPC UA pasa al js-controller 8, que avisa cuando un puerto se usa dos veces",
+        "pl": "Adapter wymaga teraz node.js >= 22.19.0\nPort serwera OPC UA jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
+        "uk": "Адаптер вимагає node.js >= 22.19.0 зараз\nПорт сервера OPC UA повідомляється на js-контролер 8, який попереджає при використанні порту двічі",
+        "zh-cn": "适配器现在需要 node.js >= 22.19.0\nOPC UA 服务器的端口会报告给 js-controller 8，当一个端口被两次使用时，它会发出警告"
+      },
       "3.0.0": {
         "en": "The adapter no longer terminates the host process in compact mode\nAdded the missing admin dependency and the role of `info.event`\nFixed the authentication with user name and password (#64)\nAdapter requires js-controller >= 6.0.11 now\nThe OPC UA server was fixed and the tags are structured now like a unified namespace\nConnected clients are shown in `info.connection`\nThe server uses now the configured certificates\nThe adapter was migrated to TypeScript\nGUI was migrated to React 19 and MUI 9\nGUI uses now the design of admin 8\nThe password is stored encrypted now. It must be entered anew\nThe client subscribes only on its own variables and no longer on all own objects\nNode.js 22 is required now",
         "de": "Der Adapter beendet den Hostprozess im Kompaktmodus nicht mehr.\nDie fehlende Administratorabhängigkeit und die Rolle `info.event` wurden hinzugefügt.\nDie Authentifizierung mit Benutzername und Passwort wurde behoben (#64).\nDer Adapter benötigt jetzt js-controller >= 6.0.11.\nDer OPC-UA-Server wurde repariert und die Tags sind nun wie ein einheitlicher Namensraum strukturiert.\nVerbundene Clients werden in `info.connection` angezeigt.\nDer Server verwendet nun die konfigurierten Zertifikate.\nDer Adapter wurde nach TypeScript migriert.\nDie Benutzeroberfläche wurde auf React 19 und MUI 9 migriert.\nDie GUI verwendet nun das Design von Admin 8.\nDas Passwort wird nun verschlüsselt gespeichert. Es muss erneut eingegeben werden.\nDer Client abonniert nur noch seine eigenen Variablen und nicht mehr alle seine Objekte.\nNode.js 22 wird jetzt benötigt.",
@@ -69,19 +82,6 @@
         "zh-cn": "免费许可证的更改(MIT)\n最小节点.js第16版"
       },
       "0.4.5": {
-        "en": "Implemented the writing of states in the client mode",
-        "de": "Das Schreiben von Zuständen im Client-Modus implementiert",
-        "ru": "Реализована запись состояний в клиентском режиме.",
-        "pt": "Implementada a escrita de estados no modo cliente",
-        "nl": "Het schrijven van staten in de clientmodus geïmplementeerd",
-        "fr": "Implémentation de l'écriture d'états en mode client",
-        "it": "Implementata la scrittura degli stati in modalità client",
-        "es": "Implementé la escritura de estados en el modo cliente.",
-        "pl": "Zaimplementowano zapisywanie stanów w trybie klienta",
-        "zh-cn": "实现了客户端模式下状态的写入",
-        "uk": "Реалізовано запис станів у режимі клієнта"
-      },
-      "0.4.4": {
         "en": "Implemented the writing of states in the client mode",
         "de": "Das Schreiben von Zuständen im Client-Modus implementiert",
         "ru": "Реализована запись состояний в клиентском режиме.",
