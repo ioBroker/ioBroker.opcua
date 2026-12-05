@@ -13,6 +13,7 @@ import * as opcua from 'node-opcua';
 import type { AdapterInstance } from '@iobroker/adapter-core';
 
 import type { CertificateOptions, OpcDataType, OpcUaObjects, OpcUaStates } from './types';
+import { registerUsedResource } from './usedResources';
 
 const DEFAULT_CERT_PUBLIC = `${__dirname}/../../certificates/default_client_selfsigned_cert_2048.pem`;
 const DEFAULT_CERT_PRIVATE = `${__dirname}/../../certificates/default_private_key.pem`;
@@ -253,11 +254,18 @@ export class OPCUAServer {
             this.updateClients();
         });
 
-        server.start(() =>
+        // node-opcua passes the error of a failed start to the callback, although its type declares no parameter
+        server.start((...args: unknown[]) => {
+            if (args[0]) {
+                const err = args[0] as any;
+                adapter.log.error(`Cannot start OPCUA server on port ${adapter.config.port}: ${err.message ?? err}`);
+                return;
+            }
             adapter.log.info(
-                `Starting OPCUA server on port ${adapter.config.port}. URL: ${server.endpoints[0].endpointDescriptions()[0].endpointUrl}, total tags number - ${count}`,
-            ),
-        );
+                `Starting OPCUA server on port ${adapter.config.port}. URL: ${server.endpoints[0]?.endpointDescriptions()[0]?.endpointUrl}, total tags number - ${count}`,
+            );
+            void registerUsedResource(adapter, 'tcpPort', { port: adapter.config.port });
+        });
     }
 
     private start(options?: CertificateOptions): void {
