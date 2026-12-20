@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import { Box, Button, TextField } from '@mui/material';
+import { Box, Button, CircularProgress, TextField } from '@mui/material';
 import { MdAdd as IconAdd } from 'react-icons/md';
 
 import { I18n, Message as MessageDialog } from '@iobroker/gui-components';
@@ -181,6 +181,7 @@ export default class Client extends Component<TabProps, ClientState> {
                         {I18n.t('Add')}
                     </Button>
                 </Box>
+                {this.state.loading ? <CircularProgress size={20} /> : null}
                 <Box sx={{ flex: 1, minHeight: 0 }}>
                     <Browser
                         socket={this.props.socket}

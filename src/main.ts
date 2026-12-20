@@ -7,7 +7,7 @@
  *      MIT License
  *
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as utils from '@iobroker/adapter-core'; // Get common adapter utils
 
@@ -121,12 +121,10 @@ export class OpcUaAdapter extends utils.Adapter {
     private storeCertificates(certificates: ioBroker.Certificates, certName: string, keyName: string): { cert: string; key: string } {
         const cert = join(this.dataDir, certName);
         const key = join(this.dataDir, keyName);
-        if (!existsSync(cert) || readFileSync(cert).toString('utf8') !== certificates.cert) {
-            writeFileSync(cert, certificates.cert);
-        }
-        if (!existsSync(key) || readFileSync(key).toString('utf8') !== certificates.key) {
-            writeFileSync(key, certificates.key);
-        }
+        // always written: a check before the write could be outdated, and the files are small
+        writeFileSync(cert, certificates.cert);
+        // a newly created key file is readable only by the user of ioBroker
+        writeFileSync(key, certificates.key, { mode: 0o600 });
         return { cert, key };
     }
 
