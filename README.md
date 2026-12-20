@@ -113,7 +113,7 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.0 (2026-12-20)
 - (@GermanBluefox) Fixed the empty page on "Test connection" when the password has special characters (#353) and the test uses now the entered URL
 - (@GermanBluefox) Added the search of endpoints with their security settings
 - (@GermanBluefox) The client creates states with type, role, unit, min, max, read and write from the server (data type, access level, EngineeringUnits, EURange)
@@ -159,10 +159,6 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 
 ### 1.1.0 (2024-07-13)
 * (bluefox) GUI was migrated to a non-style framework
-
-### 1.0.3 (2024-03-03)
-* (bluefox) License changes to the free license (MIT)
-* (bluefox) Minimum node.js version 16
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
