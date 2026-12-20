@@ -5,11 +5,46 @@ import type { SxProps, Theme } from '@mui/material/styles';
 
 import { Error as DialogError, I18n, type AdminConnection } from '@iobroker/gui-components';
 
-import { MdRefresh as IconRefresh } from 'react-icons/md';
+import {
+    MdRefresh as IconRefresh,
+    MdChevronRight as IconCollapsed,
+    MdExpandMore as IconExpanded,
+    MdWarning as IconWarning,
+} from 'react-icons/md';
 
 import { FaFolder as IconFolderClosed, FaFolderOpen as IconFolderOpened } from 'react-icons/fa';
 
 import type { BrowserNode, NodeValue, OnStateChangeHandler, SubscribeInfo } from '../types';
+
+/** A request, that the instance does not answer (e.g. because it restarted meanwhile), must not hang forever */
+const REQUEST_TIMEOUT = 20000;
+
+function withTimeout<T>(promise: Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(I18n.t('timeout'))), REQUEST_TIMEOUT);
+        promise.then(
+            result => {
+                clearTimeout(timer);
+                resolve(result);
+            },
+            error => {
+                clearTimeout(timer);
+                reject(error instanceof Error ? error : new Error(String(error)));
+            },
+        );
+    });
+}
+
+/** OPC UA status codes: the two highest bits say "bad" or "uncertain" */
+function isStatusBad(nodeValue: NodeValue | null | undefined): boolean {
+    if (!nodeValue) {
+        return false;
+    }
+    if (nodeValue.q) {
+        return true;
+    }
+    return ((nodeValue.statusCode?.value || 0) & 0xc0000000) !== 0;
+}
 
 /** Width of the "type" column */
 const WIDTH_TYPE = 120;
@@ -33,6 +68,12 @@ const styles: Record<string, React.CSSProperties> = {
         width: 18,
         height: 18,
         flexShrink: 0,
+    },
+    expandIcon: {
+        width: 18,
+        height: 18,
+        flexShrink: 0,
+        cursor: 'pointer',
     },
 };
 
@@ -253,10 +294,11 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
             return;
         }
 
-        const actualValue: NodeValue = this.state.values[nodeId] || {
-            value: { dataType: state ? typeof state.val : '', value: 'null' },
-            statusCode: { value: 0 },
-        };
+        const actualValue: NodeValue | undefined = this.updateValues[nodeId] || this.state.values[nodeId];
+        if (!actualValue) {
+            // the value was not read yet: the read delivers the OPC UA data type too
+            return;
+        }
 
         this.updateValues[nodeId] = {
             value: {
@@ -265,7 +307,9 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
             },
             statusCode: {
                 value: actualValue.statusCode.value,
+                name: actualValue.statusCode.name,
             },
+            q: state ? state.q || 0 : actualValue.q,
         };
 
         this.updateTimer ||= setTimeout(() => {
@@ -316,12 +360,13 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
 
         setTimeout(() => {
             this.updateRectState(this.requesting, () =>
-                this.props.socket
-                    .sendTo<{ error?: string; list?: BrowserNode[] }>(
+                withTimeout(
+                    this.props.socket.sendTo<{ error?: string; list?: BrowserNode[] }>(
                         `${this.props.adapterName}.${this.props.instance}`,
                         'browse',
                         node.id,
-                    )
+                    ),
+                )
                     .then(data => {
                         delete this.requesting[node.id];
 
@@ -348,7 +393,12 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
 
                         const _node = this._getNode(node.id, _root);
                         if (_node) {
-                            _node.list = list;
+                            if (_node.type === 'item') {
+                                // a variable with children, e.g. the members of a structure
+                                _node.children = list;
+                            } else {
+                                _node.list = list;
+                            }
                         }
 
                         const requestItems = this.state.requestItems;
@@ -364,7 +414,14 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
                     })
                     .catch(e => {
                         delete this.requesting[node.id];
-                        this.showError(e.toString());
+                        this.setState(
+                            {
+                                requesting: JSON.parse(JSON.stringify(this.requesting)),
+                                errorDetected: true,
+                                requestItems: false,
+                            },
+                            () => this.showError(e instanceof Error ? e.message : String(e)),
+                        );
                     }),
             );
         }, 100);
@@ -376,15 +433,28 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
         }
         this.requestedValues.add(node.id);
 
-        this.props.socket
-            .sendTo<NodeValue>(`${this.props.adapterName}.${this.props.instance}`, 'read', node.id)
+        withTimeout(
+            this.props.socket.sendTo<NodeValue>(`${this.props.adapterName}.${this.props.instance}`, 'read', node.id),
+        )
             .then(data => {
+                const error = (data as unknown as { error?: unknown })?.error;
+                if (error) {
+                    const text = typeof error === 'string' ? error : JSON.stringify(error);
+                    data = {
+                        value: { dataType: '', value: text },
+                        statusCode: { value: 0x80000000, name: text },
+                    };
+                }
                 if (data?.value && typeof data.value.value === 'object') {
                     data.value.value = JSON.stringify(data.value.value);
                 }
                 this.setState(prevState => ({ values: { ...prevState.values, [node.id]: data } }));
             })
-            .catch(e => this.showError(e.toString()));
+            .catch(e => {
+                // it can be read again later
+                this.requestedValues.delete(node.id);
+                this.showError(e instanceof Error ? e.message : String(e));
+            });
     }
 
     _getNode(id: string, root?: BrowserNode): BrowserNode | null {
@@ -392,16 +462,14 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
         if (rootNode.id === id) {
             return rootNode;
         }
-        if (rootNode.list) {
-            let found: BrowserNode | null = null;
-            for (let i = 0; i < rootNode.list.length; i++) {
-                found = this._getNode(id, rootNode.list[i]);
+        const children = rootNode.list || rootNode.children;
+        if (children) {
+            for (let i = 0; i < children.length; i++) {
+                const found = this._getNode(id, children[i]);
                 if (found) {
-                    break;
+                    return found;
                 }
             }
-
-            return found;
         }
 
         return null;
@@ -421,12 +489,12 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
     renderFolder(node: BrowserNode, level: number, renderContext: RenderContext): React.JSX.Element {
         const hasSomeSubscribes = renderContext.cachedFullPathes.find(fullPath => fullPath.startsWith(node.fullPath));
         const checked = !!(node.list && hasSomeSubscribes);
+        const directVariables = (node.list || []).filter(item => item.native?.nodeClass === 'Variable');
+        // fully checked only if all own variables are subscribed. A folder with only sub-folders shows "partly"
         const indeterminate =
             checked &&
-            (!node.list ||
-                !node.list
-                    .filter(item => item.native?.nodeClass === 'Variable')
-                    .every(item => renderContext.cachedFullPathes.includes(`${item.fullPath}>>`)));
+            (!directVariables.length ||
+                !directVariables.every(item => renderContext.cachedFullPathes.includes(`${item.fullPath}>>`)));
 
         const variables = (subscribed: boolean): BrowserNode[] =>
             (node.list || []).filter(
@@ -501,7 +569,7 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
         }
 
         const name = fullPath.shift();
-        const node = root.list?.find(item => item.id === name);
+        const node = (root.list || root.children)?.find(item => item.id === name);
         if (!node) {
             return names.map(n => n.replace(/\./g, '_')).join('.');
         }
@@ -543,6 +611,8 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
         let val: any = nodeValue ? nodeValue.value.value : '...';
         if (val === null || val === undefined) {
             val = 'null';
+        } else if (type === 'DateTime' && typeof val === 'number') {
+            val = new Date(val).toLocaleString();
         }
 
         val = typeof val !== 'string' ? (typeof val === 'object' ? JSON.stringify(val) : val.toString()) : val;
@@ -554,12 +624,32 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
         if (type.length > 256) {
             type = `${type.substring(0, 256)}...`;
         }
+        const expanded = this.state.expanded.includes(node.fullPath);
+        const badValue = isStatusBad(nodeValue);
+        const status = this.state.subscribes[node.id]?.status;
+        const bad = !!status && status !== 'Good';
         return (
             <Box
                 key={node.fullPath}
                 sx={[sxStyles.row, sxStyles.itemDiv]}
             >
-                <Box sx={[sxStyles.cellName, { pl: `${level * INDENT + 8}px` }]}>
+                <Box sx={[sxStyles.cellName, { pl: `${Math.max(0, level * INDENT + 8 - 18)}px` }]}>
+                    {/* a variable can have children: the members of a structure or properties like the unit */}
+                    {node.children && !node.children.length ? (
+                        <Box sx={{ width: 18, flexShrink: 0 }} />
+                    ) : expanded ? (
+                        <IconExpanded
+                            style={styles.expandIcon}
+                            title={I18n.t('Collapse')}
+                            onClick={() => this.toggleFolder(node)}
+                        />
+                    ) : (
+                        <IconCollapsed
+                            style={styles.expandIcon}
+                            title={I18n.t('Show members')}
+                            onClick={() => this.toggleFolder(node)}
+                        />
+                    )}
                     <Box sx={sxStyles.control}>
                         {this.state.changing.includes(node.id) ? (
                             <CircularProgress
@@ -579,11 +669,20 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
                     </Box>
                     <Box
                         component="span"
-                        sx={sxStyles.label}
-                        title={node.name}
+                        sx={[sxStyles.label, bad ? { color: 'error.main' } : {}]}
+                        title={bad ? `${node.id}: ${status}` : node.id}
                     >
                         {typeof node.name !== 'string' ? JSON.stringify(node.name) : node.name}
                     </Box>
+                    {bad ? (
+                        <Box
+                            component="span"
+                            sx={{ color: 'error.main', display: 'flex', flexShrink: 0 }}
+                            title={status}
+                        >
+                            <IconWarning />
+                        </Box>
+                    ) : null}
                 </Box>
                 <Box
                     sx={sxStyles.cellType}
@@ -592,8 +691,14 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
                     {type}
                 </Box>
                 <Box
-                    sx={sxStyles.cellValue}
-                    title={val.length > 10 ? val : ''}
+                    sx={[sxStyles.cellValue, badValue ? { color: 'error.main' } : {}]}
+                    title={
+                        badValue
+                            ? `${val} (${nodeValue?.q ? `q = 0x${nodeValue.q.toString(16)}` : nodeValue?.statusCode.name || ''})`
+                            : val.length > 10
+                              ? val
+                              : ''
+                    }
                 >
                     {val}
                 </Box>
@@ -656,7 +761,16 @@ export default class Browser extends Component<BrowserProps, BrowserState> {
             ];
         }
         if (item.native?.nodeClass === 'Variable') {
-            return this.renderVariable(item, level);
+            if (!this.state.expanded.includes(item.fullPath)) {
+                return this.renderVariable(item, level);
+            }
+            if (item.children === undefined && !this.requesting[item.id]) {
+                this.browseNode(item);
+            }
+            return [
+                this.renderVariable(item, level),
+                item.children ? item.children.map(child => this.renderItem(child, level + 1, renderContext)) : null,
+            ];
         }
 
         return Browser.renderUnsupported(item, level);
