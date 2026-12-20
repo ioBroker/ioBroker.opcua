@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "opcua",
-    "version": "3.2.0",
+    "version": "3.2.1",
     "news": {
+      "3.2.1": {
+        "en": "Updated node-opcua to 2.196. It is an ES module now and is loaded with `require()` of Node.js 22\nReading the history no longer returns the empty bounding values",
+        "de": "Node-Opcua auf 2.196 aktualisiert. Es ist jetzt ein ES-Modul mit `require () `von Node.js 22\nDas Lesen des Verlaufs gibt keine leeren Grenzwerte mehr",
+        "ru": "Обновлено node-opcua до версии 2.196. Теперь это модуль ES, который загружается с помощью функции «require ()» из файла Node.js 22\nЧтение истории больше не возвращает пустые граничные значения",
+        "pt": "Novo node-opcua para 2.196. Agora é um módulo ES e carrega `require () `do Node.js 22\nLer o histórico não retorna mais os valores limite vazios",
+        "nl": "Node-opcua bijgewerkt naar 2.196. Het is nu een ES-module en is geladen met `require () `of Node.js 22\nAls u de geschiedenis leest, worden niet langer de lege grenswaarden geretourneerd.",
+        "fr": "Node-opcua a été mis à jour à 2.196. C'est un module ES maintenant chargé avec « require () » de Node.js 22\nLa lecture de l'historique ne renvoie plus de valeurs limites vides",
+        "it": "Node-opcua aggiornato a 2.196. Ora è un modulo ES e contiene `require () `di Node.js 22\nLeggere la cronologia non restituisce più i valori vuoti",
+        "es": "Actualizó node-opcua a 2.196. Ahora es un módulo ES y se carga con `require () `de Node.js 22\nLa lectura del historial ya no devuelve los valores límite vacíos",
+        "pl": "Zaktualizowano node-opcua do wersji 2.196. Jest to teraz moduł ES i jest załadowany z `required () `Node.js 22\nCzytanie historii nie zwraca już pustych wartości granicznych",
+        "uk": "Оновлений вузл-опкуа до 2.196. Зараз це модуль ES і завантажується `require () `з Node.js 22\nЧитання історії більше не повертає порожніх обмежувальних значень",
+        "zh-cn": "将 node-opcua 更新到 2.196。它现在是一个 ES 模块，加载了 Node.js 22 的 `require () `\n读取历史记录不再返回空边界值"
+      },
       "3.2.0": {
         "en": "Fixed the empty page on \"Test connection\" when the password has special characters (#353) and the test uses now the entered URL\nAdded the search of endpoints with their security settings\nThe client creates states with type, role, unit, min, max, read and write from the server (data type, access level, EngineeringUnits, EURange)\nStructures are shown as JSON and can be written (#13). Members of structures can be expanded in the browser\nThe OPC UA status is written as quality `q`, a lost connection sets `q` of all states to `0x42`, after the reconnection the values are read again\n\"Test connection\" explains the usual reasons of a failure (wrong password, untrusted certificate, wrong security mode, wrong address)\nWriting checks the result of the server, the state is confirmed with `ack=true` only if the server accepted the value\nFixed writing of DateTime, Int64 and arrays; values are written without time stamps, so S7 accepts them\nAdded settings for publishing interval, sampling interval, queue size, deadband and time stamp source (also per variable)\nThe subscription is restored after a reconnection, namespace indices are resolved by namespace URI\nAdded the commands `read`, `write`, `call`, `history` and `browse` for scripts\nNodes can be added by node ID\nServer: added authentication (anonymous, ioBroker users, own user), read only mode and minimal security\nServer: changes are pushed immediately instead of being polled every second, values written by clients are set with `ack=false`\nServer: reading a value by a client no longer sets the state to `ack=true`\nServer: name, description, unit and range of the states are published, added and deleted states are updated while running\nServer: the tab shows the endpoints and the connected clients\nNew instances use the standard port 4840 of OPC UA for the server\nEvery installation creates its own certificate now (in the data folder of the instance), instead of using the certificate delivered with the package. Clients that trusted the old certificate must trust the new one",
         "de": "Die leere Seite bei „Verbindung testen“ mit Sonderzeichen (#353) behoben und nun mit der eingegebenen URL\nEndpunktsuche mit Sicherheitseinstellungen hinzugefügt\nDer Client erstellt Status mit Typ, Rolle, Einheit, Min, Max, Lesen und Schreiben vom Server (Datentyp, Zugriffsebene, EngineeringUnits, EURange)\nStrukturen sind als JSON lesbar (#13). Strukturglieder sind im Browser erweiterbar\nDer OPC-UA-Status wird als Qualität „q“ geschrieben, ein Ausfall setzt Q auf „0x42“, danach werden die Werte erneut gelesen.\n„Verbindung testen“ erklärt die üblichen Fehlerursachen (falsches Passwort, falsches Zertifikat, falsche Adresse)\nWriting prüft das Ergebnis des Servers. Nur wenn der Server den Wert akzeptiert\nDateTime, Int64 und Arrays geschrieben; Werte ohne Zeitstempel, S7 akzeptiert sie\nEinstellungen für Veröffentlichungsintervall, Queue-Größe, Deadband und Zeitstempelquelle hinzugefügt (auch pro Variable)\nDas Abo ist nach Wiederverbindung wiederhergestellt, Namespace-Indizes werden per URI aufgelöst\nBefehle `read`, `write`, `call`, `history` und `browse` für Skripte hinzugefügt\nNodes per Node-ID\nServer: Authentifizierung (anonym, ioBroker, eigener Nutzer), Lesemodus und minimaler Schutz\nServer: Änderungen werden sofort übertragen und nicht jede Sekunde abgefragt, Kundenwerte sind mit `ack=false` gesetzt\nServer: Ein Client liest den Wert nicht mehr auf `ack=true`\nServer: Name, Beschreibung, Einheit und Statusbereich werden veröffentlicht, hinzugefügt und gelöscht\nServer: Der Tab zeigt Endpoints und verbundene Clients\nNeue Instanzen nutzen OPC UA-Standardport 4840 für Server\nJede Installation erstellt jetzt ihr eigenes Zertifikat (im Datenordner der Instanz), statt das im Paket enthaltene. Kunden, die dem alten Zertifikat vertrauten, müssen dem neuen vertrauen",
@@ -80,19 +93,6 @@
         "pl": "Zmiana licencji na darmową licencję (MIT)\nMinimalna node.js wersja 16",
         "uk": "Ліцензійні зміни до безкоштовної ліцензії (МІТ)\nМінімальний вузол.js версія 16",
         "zh-cn": "免费许可证的更改(MIT)\n最小节点.js第16版"
-      },
-      "0.4.5": {
-        "en": "Implemented the writing of states in the client mode",
-        "de": "Das Schreiben von Zuständen im Client-Modus implementiert",
-        "ru": "Реализована запись состояний в клиентском режиме.",
-        "pt": "Implementada a escrita de estados no modo cliente",
-        "nl": "Het schrijven van staten in de clientmodus geïmplementeerd",
-        "fr": "Implémentation de l'écriture d'états en mode client",
-        "it": "Implementata la scrittura degli stati in modalità client",
-        "es": "Implementé la escritura de estados en el modo cliente.",
-        "pl": "Zaimplementowano zapisywanie stanów w trybie klienta",
-        "zh-cn": "实现了客户端模式下状态的写入",
-        "uk": "Реалізовано запис станів у режимі клієнта"
       }
     },
     "titleLang": {

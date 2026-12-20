@@ -25,6 +25,9 @@
 
 ### 0.0.1 (2016-05-13)
 * (bluefox) support of server (actual no authentication)
+## 1.1.0 (2024-07-13)
+* (bluefox) GUI was migrated to a non-style framework
+
 ## 1.0.3 (2024-03-03)
 * (bluefox) License changes to the free license (MIT)
 * (bluefox) Minimum node.js version 16

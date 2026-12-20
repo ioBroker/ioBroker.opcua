@@ -113,7 +113,7 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.1 (2026-12-20)
 - (@GermanBluefox) Updated node-opcua to 2.196. It is an ES module now and is loaded with `require()` of Node.js 22
 - (@GermanBluefox) Reading the history no longer returns the empty bounding values
 
@@ -160,9 +160,6 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 ### 1.2.1 (2025-07-10)
 * (bluefox) GUI was migrated vite
 * (bluefox) Backend was changed for new js-controller
-
-### 1.1.0 (2024-07-13)
-* (bluefox) GUI was migrated to a non-style framework
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
