@@ -113,6 +113,10 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Updated node-opcua to 2.196. It is an ES module now and is loaded with `require()` of Node.js 22
+- (@GermanBluefox) Reading the history no longer returns the empty bounding values
+
 ### 3.2.0 (2026-12-20)
 - (@GermanBluefox) Fixed the empty page on "Test connection" when the password has special characters (#353) and the test uses now the entered URL
 - (@GermanBluefox) Added the search of endpoints with their security settings

@@ -1387,14 +1387,17 @@ export class OPCUAClient extends EventEmitter {
             OPCUA.resolveNodeId(nodeId),
             new Date(start),
             new Date(end),
-            // node-opcua fails with undefined options
-            count ? { numValuesPerNode: count } : {},
+            // node-opcua fails with undefined options and requests the bounding values, if returnBounds is not false
+            count ? { numValuesPerNode: count, returnBounds: false } : { returnBounds: false },
         );
         if (result.statusCode.isBad()) {
             throw new Error(result.statusCode.toString());
         }
         const dataValues: OPCUA.DataValue[] = (result.historyData as OPCUA.HistoryData | undefined)?.dataValues || [];
-        return dataValues.map(dataValue => ({
+        return dataValues
+            // some servers deliver the bounds anyway: they are placeholders without a value
+            .filter(dataValue => !dataValue.statusCode.name.startsWith('BadBound'))
+            .map(dataValue => ({
             val: fromOpcValue(dataValue.value),
             ts: validTimestamp(dataValue.sourceTimestamp) || validTimestamp(dataValue.serverTimestamp) || 0,
             q: statusCodeToQuality(dataValue.statusCode),

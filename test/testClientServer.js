@@ -301,6 +301,8 @@ describe('OPC UA client of the adapter', function () {
         const history = await client.readHistory('ns=1;s=Temperature', Date.now() - 60000, Date.now() + 1000);
         assert.ok(history.length >= 2, `only ${history.length} values`);
         assert.strictEqual(history[history.length - 1].val, 26);
+        // no bounding values without a value
+        assert.ok(history.every(entry => entry.val !== null), JSON.stringify(history));
     });
 
     it('unsubscribes a deleted variable', async () => {

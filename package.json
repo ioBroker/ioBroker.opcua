@@ -17,9 +17,9 @@
     "OPC UA"
   ],
   "dependencies": {
-    "node-opcua": "^2.176.0",
     "@iobroker/adapter-core": "^3.4.3",
-    "jsonwebtoken": "^9.0.3"
+    "jsonwebtoken": "^9.0.3",
+    "node-opcua": "^2.196.0"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
