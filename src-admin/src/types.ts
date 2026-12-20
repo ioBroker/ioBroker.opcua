@@ -25,6 +25,8 @@ export interface BrowserNode {
     type?: 'folder' | 'item';
     /** `null` if the children were not read yet, `undefined` for a variable */
     list?: BrowserNode[] | null;
+    /** Children of a variable (e.g. members of a structure), `undefined` as long as they were not read */
+    children?: BrowserNode[];
     native?: {
         nodeClass?: string;
         [other: string]: any;
@@ -37,6 +39,8 @@ export interface BrowserNode {
 export interface SubscribeInfo {
     fullPath: string;
     id: string;
+    /** Status of the monitored item, e.g. "Good" or "BadNodeIdUnknown" */
+    status?: string;
 }
 
 /** The value of a variable, as the backend delivers it for the "read" command */
@@ -47,7 +51,10 @@ export interface NodeValue {
     };
     statusCode: {
         value: number;
+        name?: string;
     };
+    /** Quality of the ioBroker state, if the variable is subscribed */
+    q?: number;
 }
 
 export type OnStateChangeHandler = (id: string, state: ioBroker.State | null | undefined) => void;

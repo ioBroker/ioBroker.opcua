@@ -19,6 +19,8 @@ declare global {
             certPublic: string;
             certPrivate: string;
             certChained: string;
+            /** Trust certificates of unknown partners automatically */
+            acceptUnknownCertificates: boolean;
             /** Send the value to the client only if it really changed */
             onchange: boolean;
             /** Comma separated list of patterns of the states to publish */
@@ -28,6 +30,25 @@ declare global {
             /** Endpoint of the OPC UA server to connect to */
             clientEndpointUrl: string;
             clientReconnectInterval?: number | string;
+            /** Interval in ms, in which the server sends the changes */
+            publishingInterval: number | string;
+            /** Interval in ms, in which the server samples the values */
+            samplingInterval: number | string;
+            /** Number of values, that the server keeps between two publishes */
+            queueSize: number | string;
+            deadbandType: 'none' | 'absolute' | 'percent';
+            deadbandValue: number | string;
+            timestampSource: 'source' | 'server' | 'local';
+            /** Confirm a written value with ack=true, if the server accepted it */
+            setAckOnWrite: boolean;
+            /** Server: clients may connect without user name */
+            serverAllowAnonymous: boolean;
+            /** Server: ioBroker users may connect with their password */
+            serverIobUsers: boolean;
+            /** Server: clients may not write */
+            serverReadOnly: boolean;
+            /** Server: lowest security, that a client may use */
+            serverMinSecurity: 'none' | 'sign' | 'signAndEncrypt';
             /** Maximal number of data points, that may be subscribed */
             l?: number;
             /** Certificates, read at runtime by the adapter */
