@@ -113,6 +113,9 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
+
 ### 3.2.1 (2026-12-20)
 - (@GermanBluefox) Updated node-opcua to 2.196. It is an ES module now and is loaded with `require()` of Node.js 22
 - (@GermanBluefox) Reading the history no longer returns the empty bounding values
