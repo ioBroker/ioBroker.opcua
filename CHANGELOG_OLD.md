@@ -25,6 +25,10 @@
 
 ### 0.0.1 (2016-05-13)
 * (bluefox) support of server (actual no authentication)
+## 1.2.1 (2025-07-10)
+* (bluefox) GUI was migrated vite
+* (bluefox) Backend was changed for new js-controller
+
 ## 1.1.0 (2024-07-13)
 * (bluefox) GUI was migrated to a non-style framework
 

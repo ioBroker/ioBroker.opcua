@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "opcua",
-    "version": "3.2.1",
+    "version": "3.2.2",
     "news": {
+      "3.2.2": {
+        "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported",
+        "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet",
+        "ru": "Sentry больше не отправляет сессию при каждой загрузке страницы настроек, сообщается только об ошибках",
+        "pt": "O Sentry já não envia uma sessão a cada carregamento da página de configurações, apenas os erros são comunicados",
+        "nl": "Sentry stuurt niet meer bij elke keer laden van de instellingen een sessie, alleen fouten worden gemeld",
+        "fr": "Sentry n'envoie plus de session à chaque chargement de la page des paramètres, seules les erreurs sont signalées",
+        "it": "Sentry non invia più una sessione a ogni caricamento della pagina delle impostazioni, vengono segnalati solo gli errori",
+        "es": "Sentry ya no envía una sesión en cada carga de la página de configuración, solo se notifican los errores",
+        "pl": "Sentry nie wysyła już sesji przy każdym wczytaniu strony ustawień, zgłaszane są tylko błędy",
+        "uk": "Sentry більше не надсилає сесію під час кожного завантаження сторінки налаштувань, повідомляється лише про помилки",
+        "zh-cn": "Sentry 不再在每次加载设置页面时发送会话，仅报告错误"
+      },
       "3.2.1": {
         "en": "Updated node-opcua to 2.196. It is an ES module now and is loaded with `require()` of Node.js 22\nReading the history no longer returns the empty bounding values",
         "de": "Node-Opcua auf 2.196 aktualisiert. Es ist jetzt ein ES-Modul mit `require () `von Node.js 22\nDas Lesen des Verlaufs gibt keine leeren Grenzwerte mehr",
@@ -80,19 +93,6 @@
         "pl": "Interfejs GUI został przeniesiony na niestylowe ramy",
         "uk": "GUI був мігрований в рамку не стилі",
         "zh-cn": "GUI 已迁移到非样式框架"
-      },
-      "1.0.3": {
-        "en": "License changes to the free license (MIT)\nMinimum node.js version 16",
-        "de": "Lizenzänderungen an der freien Lizenz (MIT)\nMinimum node.js Version 16",
-        "ru": "Изменения лицензии на бесплатную лицензию (MIT)\nВерсия 16",
-        "pt": "Alterações de licença para a licença livre (MIT)\nNode mínimo.js versão 16",
-        "nl": "Licentiewijzigingen in de vrije licentie (MIT)\nMinimum node.js versie 16",
-        "fr": "Modification de licence à la licence libre (MIT)\nNœud minimum.js version 16",
-        "it": "Modifiche di licenza alla licenza gratuita (MIT)\nVersione minima node.js 16",
-        "es": "La licencia cambia a la licencia gratuita (MIT)\nNodo mínimo.js versión 16",
-        "pl": "Zmiana licencji na darmową licencję (MIT)\nMinimalna node.js wersja 16",
-        "uk": "Ліцензійні зміни до безкоштовної ліцензії (МІТ)\nМінімальний вузол.js версія 16",
-        "zh-cn": "免费许可证的更改(MIT)\n最小节点.js第16版"
       }
     },
     "titleLang": {

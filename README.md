@@ -113,7 +113,7 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.2 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 
 ### 3.2.1 (2026-12-20)
@@ -159,10 +159,6 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 * (@GermanBluefox) The password is stored encrypted now. It must be entered anew
 * (@GermanBluefox) The client subscribes only on its own variables and no longer on all own objects
 * (@GermanBluefox) Node.js 22 is required now
-
-### 1.2.1 (2025-07-10)
-* (bluefox) GUI was migrated vite
-* (bluefox) Backend was changed for new js-controller
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
