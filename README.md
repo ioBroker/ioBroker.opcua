@@ -165,7 +165,7 @@ Offered security policies: None (only if allowed), Basic256Sha256, Aes128_Sha256
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2024-2026, Denis Haev (dogafox@gmail.com)
+Copyright (c) 2024-2027, Denis Haev (dogafox@gmail.com)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
